@@ -29,4 +29,14 @@ public class SortingAlgorithms {
             int tmp = a[i]; a[i] = a[minIdx]; a[minIdx] = tmp;
         }
     }
+    public static boolean sudahTerurut(int[] a) {
+        for (int i = 1; i < a.length; i++) {
+            if (a[i - 1] > a[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
+
+
