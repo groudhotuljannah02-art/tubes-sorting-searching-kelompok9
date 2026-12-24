@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 import java.util.function.Consumer;
 
 public class Experiment {
@@ -17,8 +18,22 @@ public class Experiment {
     static final String[] KONDISI = {"Random", "Ascending", "Descending"};
     static final String[] POSISI  = {"Awal", "Tengah", "Akhir", "Tidak ditemukan"};
 
+    static int[] buatData() {
+        int jumlahData = 10000;
+        Random rand = new Random(42);
+        int[] data = new int[jumlahData];
+        int nilaiMinimum = 1;
+        int nilaiMaksimum = 10000;
+
+        for (int i = 0; i < jumlahData; i++) {
+            data[i] = nilaiMinimum
+                    + rand.nextInt(nilaiMaksimum - nilaiMinimum + 1);
+        }
+        return data;
+    }
+
     public static void jalankan() throws IOException {
-        int[] data = DataGenerator.generate(Config.STUDI_KASUS, Config.JUMLAH_DATA, Config.SEED);
+        int[] data = buatData();
         new File("hasil").mkdirs();
         eksperimenSorting(data);
         eksperimenSearching(data);
@@ -49,11 +64,11 @@ public class Experiment {
                 for (int n : Config.UKURAN) {
                     for (String kondisi : KONDISI) {
                         int[] dasar = kondisiData(Arrays.copyOf(data, n), kondisi);
-                        SORTING.get(a).accept(dasar.clone());
+                        SORTING.get(a).accept(dasar.clone());              // pemanasan (tidak dicatat)
                         long total = 0, banding = 0;
                         boolean benar = true;
                         for (int r = 0; r < Config.PENGULANGAN; r++) {
-                            int[] salin = dasar.clone();
+                            int[] salin = dasar.clone();                   // kembalikan ke kondisi awal
                             Counter.reset();
                             long t0 = System.nanoTime();
                             SORTING.get(a).accept(salin);
