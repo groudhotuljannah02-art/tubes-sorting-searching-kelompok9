@@ -1,43 +1,78 @@
 import java.util.Random;
 
 public class DataGenerator {
-
-    private static final String[] NAMA = {
-            "Manajemen Mahasiswa", "Perpustakaan", "Antrean Pasien",
-            "Tiket Transportasi", "Reservasi Hotel", "Toko Online"};
-    private static final String[] ATRIBUT = {
-            "IPK x 100", "Tahun Terbit", "Nomor Antrean",
-            "Harga Tiket", "Total Harga", "Harga Produk"};
-    private static final int[] MIN = {0, 1990, 1, 50000, 200000, 5000};
-    private static final int[] MAX = {400, 2026, 10000, 2000000, 5000000, 20000000};
-
-    public static String namaKasus(int studiKasus) { return NAMA[studiKasus - 1]; }
-    public static String atribut(int studiKasus)   { return ATRIBUT[studiKasus - 1]; }
-
-    public static int[] generate(int studiKasus, int jumlahData, long seed) {
-        if (studiKasus < 1 || studiKasus > 6) {
-            throw new IllegalArgumentException("Studi kasus tidak valid (1-6).");
-        }
-        int min = MIN[studiKasus - 1];
-        int max = MAX[studiKasus - 1];
-        Random rand = new Random(seed);
-        int[] data = new int[jumlahData];
-        for (int i = 0; i < jumlahData; i++) {
-            data[i] = min + rand.nextInt(max - min + 1);
-        }
-        return data;
-    }
-
     public static void main(String[] args) {
-        int[] data = generate(Config.STUDI_KASUS, Config.JUMLAH_DATA, Config.SEED);
-        System.out.println("STUDI KASUS: " + namaKasus(Config.STUDI_KASUS));
-        System.out.println("Atribut: " + atribut(Config.STUDI_KASUS));
-        System.out.println("Jumlah data: " + data.length);
-        System.out.println("\n20 data pertama:");
-        for (int i = 0; i < 20; i++) System.out.print(data[i] + " ");
-        int min = data[0], max = data[0];
-        for (int v : data) { if (v < min) min = v; if (v > max) max = v; }
-        System.out.println("\nNilai minimum: " + min);
+        // 1 = Mahasiswa, 2 = Perpustakaan
+        // 3 = Antrean Pasien, 4 = Tiket Transportasi
+        // 5 = Reservasi Hotel, 6 = Toko Online
+        int studiKasus = 3;
+
+        int jumlahData = 10000;
+        Random rand = new Random(42);
+        int[] data = new int[jumlahData];
+
+        String namaKasus = "";
+        String atribut = "";
+        int nilaiMinimum = 0;
+        int nilaiMaksimum = 0;
+
+        switch (studiKasus) {
+            case 1:
+                namaKasus = "Manajemen Mahasiswa";
+                atribut = "IPK x 100";
+                nilaiMinimum = 0; nilaiMaksimum = 400;
+                break;
+            case 2:
+                namaKasus = "Perpustakaan";
+                atribut = "Tahun Terbit";
+                nilaiMinimum = 1990; nilaiMaksimum = 2026;
+                break;
+            case 3:
+                namaKasus = "Antrean Pasien";
+                atribut = "Nomor Antrean";
+                nilaiMinimum = 1; nilaiMaksimum = 10000;
+                break;
+            case 4:
+                namaKasus = "Tiket Transportasi";
+                atribut = "Harga Tiket";
+                nilaiMinimum = 50000; nilaiMaksimum = 2000000;
+                break;
+            case 5:
+                namaKasus = "Reservasi Hotel";
+                atribut = "Total Harga";
+                nilaiMinimum = 200000; nilaiMaksimum = 5000000;
+                break;
+            case 6:
+                namaKasus = "Toko Online";
+                atribut = "Harga Produk";
+                nilaiMinimum = 5000; nilaiMaksimum = 20000000;
+                break;
+            default:
+                System.out.println("Studi kasus tidak valid.");
+                return;
+        }
+
+        for (int i = 0; i < jumlahData; i++) {
+            data[i] = nilaiMinimum
+                    + rand.nextInt(nilaiMaksimum - nilaiMinimum + 1);
+        }
+
+        System.out.println("STUDI KASUS: " + namaKasus);
+        System.out.println("Atribut: " + atribut);
+        System.out.println("Jumlah data: " + jumlahData);
+        System.out.println("\\n20 data pertama:");
+
+        for (int i = 0; i < 20; i++) {
+            System.out.print(data[i] + " ");
+        }
+
+        int min = data[0];
+        int max = data[0];
+        for (int i = 1; i < jumlahData; i++) {
+            if (data[i] < min) min = data[i];
+            if (data[i] > max) max = data[i];
+        }
+        System.out.println("\\nNilai minimum: " + min);
         System.out.println("Nilai maksimum: " + max);
     }
 }
