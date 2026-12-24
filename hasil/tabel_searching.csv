@@ -1,0 +1,33 @@
+Algoritma;Ukuran;Posisi target;Target;Rata-rata waktu (ns);Perbandingan;Hasil benar
+Interpolation Search;100;Awal;158;420;1;Ya
+Interpolation Search;100;Tengah;5277;400;2;Ya
+Interpolation Search;100;Akhir;9971;320;1;Ya
+Interpolation Search;100;Tidak ditemukan;157;180;0;Ya
+Fibonacci Search;100;Awal;158;840;5;Ya
+Fibonacci Search;100;Tengah;5277;1100;8;Ya
+Fibonacci Search;100;Akhir;9971;700;3;Ya
+Fibonacci Search;100;Tidak ditemukan;157;900;6;Ya
+Interpolation Search;1000;Awal;6;400;1;Ya
+Interpolation Search;1000;Tengah;4959;600;3;Ya
+Interpolation Search;1000;Akhir;9996;320;1;Ya
+Interpolation Search;1000;Tidak ditemukan;5;200;0;Ya
+Fibonacci Search;1000;Awal;6;1240;8;Ya
+Fibonacci Search;1000;Tengah;4959;1340;10;Ya
+Fibonacci Search;1000;Akhir;9996;760;3;Ya
+Fibonacci Search;1000;Tidak ditemukan;5;1200;8;Ya
+Interpolation Search;5000;Awal;1;340;1;Ya
+Interpolation Search;5000;Tengah;5052;480;3;Ya
+Interpolation Search;5000;Akhir;10000;240;1;Ya
+Interpolation Search;5000;Tidak ditemukan;0;220;0;Ya
+Fibonacci Search;5000;Awal;1;2020;9;Ya
+Fibonacci Search;5000;Tengah;5052;1480;13;Ya
+Fibonacci Search;5000;Akhir;10000;660;3;Ya
+Fibonacci Search;5000;Tidak ditemukan;0;1320;10;Ya
+Interpolation Search;10000;Awal;1;400;1;Ya
+Interpolation Search;10000;Tengah;5029;520;3;Ya
+Interpolation Search;10000;Akhir;10000;1280;1;Ya
+Interpolation Search;10000;Tidak ditemukan;0;200;0;Ya
+Fibonacci Search;10000;Awal;1;1420;10;Ya
+Fibonacci Search;10000;Tengah;5029;1680;13;Ya
+Fibonacci Search;10000;Akhir;10000;1020;6;Ya
+Fibonacci Search;10000;Tidak ditemukan;0;1820;10;Ya

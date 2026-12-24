@@ -1,0 +1,25 @@
+Algoritma;Ukuran;Kondisi;Rata-rata waktu (ns);Perbandingan;Hasil benar
+Insertion Sort;100;Random;11700;2714;Ya
+Insertion Sort;100;Ascending;640;99;Ya
+Insertion Sort;100;Descending;19260;4950;Ya
+Insertion Sort;1000;Random;1338880;250032;Ya
+Insertion Sort;1000;Ascending;42720;999;Ya
+Insertion Sort;1000;Descending;562060;499496;Ya
+Insertion Sort;5000;Random;5131500;6288189;Ya
+Insertion Sort;5000;Ascending;8200;4999;Ya
+Insertion Sort;5000;Descending;10618840;12497286;Ya
+Insertion Sort;10000;Random;21578580;24972159;Ya
+Insertion Sort;10000;Ascending;15740;9999;Ya
+Insertion Sort;10000;Descending;42651720;49993730;Ya
+Quick Sort;100;Random;6540;892;Ya
+Quick Sort;100;Ascending;48020;606;Ya
+Quick Sort;100;Descending;4200;610;Ya
+Quick Sort;1000;Random;93080;12234;Ya
+Quick Sort;1000;Ascending;40080;9164;Ya
+Quick Sort;1000;Descending;40520;9164;Ya
+Quick Sort;5000;Random;670440;82865;Ya
+Quick Sort;5000;Ascending;241640;59124;Ya
+Quick Sort;5000;Descending;246100;59153;Ya
+Quick Sort;10000;Random;1363320;176600;Ya
+Quick Sort;10000;Ascending;243900;129801;Ya
+Quick Sort;10000;Descending;240100;129801;Ya
