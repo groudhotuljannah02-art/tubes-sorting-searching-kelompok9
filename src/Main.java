@@ -6,12 +6,12 @@ public class Main {
     static int[] data;
 
     public static void main(String[] args) throws Exception {
-        data = DataGenerator.generate(Config.STUDI_KASUS, Config.JUMLAH_DATA, Config.SEED);
+
+        data = Experiment.buatData();
         Scanner sc = new Scanner(System.in);
         while (true) {
             System.out.println("\n===== TUGAS BESAR SORTING & SEARCHING =====");
-            System.out.println("Studi kasus: " + DataGenerator.namaKasus(Config.STUDI_KASUS)
-                    + " (" + DataGenerator.atribut(Config.STUDI_KASUS) + ")");
+            System.out.println("Studi kasus: Antrean Pasien (Nomor Antrean)");
             System.out.println("1. Info data (hasil Data Generator)");
             System.out.println("2. Demo sorting");
             System.out.println("3. Demo searching");
@@ -20,7 +20,7 @@ public class Main {
             System.out.print("Pilih: ");
             String pilih = sc.nextLine().trim();
             switch (pilih) {
-                case "1": DataGenerator.main(null); break;
+                case "1": DataGenerator.main(new String[0]); break;
                 case "2": demoSorting(sc); break;
                 case "3": demoSearching(sc); break;
                 case "4": Experiment.jalankan(); break;
@@ -37,13 +37,28 @@ public class Main {
         System.out.println(sb);
     }
 
+    static boolean ukuranValid(int n) {
+        for (int u : Config.UKURAN) if (u == n) return true;
+        return false;
+    }
+
     static void demoSorting(Scanner sc) {
         System.out.println("1. " + Config.NAMA_SORTING[0]);
         System.out.println("2. " + Config.NAMA_SORTING[1]);
         System.out.print("Pilih algoritma (1/2): ");
-        int a = Integer.parseInt(sc.nextLine().trim()) - 1;
-        System.out.print("Ukuran data (100/1000/5000/10000): ");
-        int n = Integer.parseInt(sc.nextLine().trim());
+        int a;
+        int n;
+        try {
+            a = Integer.parseInt(sc.nextLine().trim()) - 1;
+            if (a < 0 || a >= Experiment.SORTING.size()) { System.out.println("Pilihan algoritma tidak valid."); return; }
+            System.out.print("Ukuran data (100/1000/5000/10000): ");
+            n = Integer.parseInt(sc.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Input harus berupa angka.");
+            return;
+        }
+        if (!ukuranValid(n)) { System.out.println("Ukuran harus 100, 1000, 5000, atau 10000."); return; }
+
         int[] arr = Arrays.copyOf(data, n);
         tampilSebagian("Sebelum: ", arr);
         Counter.reset();
@@ -58,9 +73,15 @@ public class Main {
 
     static void demoSearching(Scanner sc) {
         int[] terurut = data.clone();
-        Arrays.sort(terurut);   // prasyarat Binary/Interpolation/Fibonacci: data ascending
+        Arrays.sort(terurut);   // prasyarat Interpolation/Fibonacci: data ascending
         System.out.print("Masukkan nilai target: ");
-        int target = Integer.parseInt(sc.nextLine().trim());
+        int target;
+        try {
+            target = Integer.parseInt(sc.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Input harus berupa angka.");
+            return;
+        }
         for (int a = 0; a < Experiment.SEARCHING.size(); a++) {
             Counter.reset();
             long t0 = System.nanoTime();
